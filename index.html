@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cygni Securitas — Information Security & IT Consulting</title>
+<meta name="description" content="Security and AI engineering for European operations. Based in Split, Croatia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f4f3;
+    --fg: #0a0a0a;
+    --muted: #737373;
+    --line: #d6d6d4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Geist', system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 56px 32px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 120px;
+  }
+  .logo {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  .logo strong { font-weight: 500; letter-spacing: 0.08em; }
+  .logo .sub { color: var(--muted); }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--fg);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Sections */
+  section {
+    border-top: 1px solid var(--line);
+    padding: 56px 0;
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 48px;
+  }
+  section .label {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding-top: 6px;
+  }
+
+  /* Hero */
+  .hero {
+    border-top: none;
+    padding: 0 0 96px;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .hero h1 {
+    font-size: clamp(38px, 5.5vw, 76px);
+    font-weight: 300;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    max-width: 19ch;
+  }
+  .hero h1 .muted {
+    color: var(--muted);
+  }
+  .hero .meta {
+    margin-top: 32px;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* Capabilities */
+  .caps ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 64px;
+    row-gap: 28px;
+    max-width: 760px;
+  }
+  .caps li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .caps .num {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 4px;
+  }
+  .caps .name {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .caps .sub {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    letter-spacing: 0.02em;
+  }
+
+  /* Contact */
+  .contact .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    max-width: 760px;
+  }
+  .contact dt {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .contact dd { font-size: 15px; line-height: 1.55; }
+  .contact a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    transition: border-color .2s ease;
+  }
+  .contact a:hover { border-color: var(--fg); }
+
+  /* Footer */
+  footer {
+    margin-top: auto;
+    border-top: 1px solid var(--line);
+    padding: 28px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  footer .reg {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: rise .7s cubic-bezier(.2,.6,.2,1) forwards;
+  }
+  .reveal:nth-child(1) { animation-delay: .05s; }
+  .reveal:nth-child(2) { animation-delay: .15s; }
+  .reveal:nth-child(3) { animation-delay: .25s; }
+  .reveal:nth-child(4) { animation-delay: .35s; }
+  .reveal:nth-child(5) { animation-delay: .45s; }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 760px) {
+    .page { padding: 24px 24px 24px; }
+    header { padding-bottom: 72px; }
+    section { grid-template-columns: 1fr; gap: 24px; padding: 40px 0; }
+    .hero { padding-bottom: 64px; }
+    .caps ul { grid-template-columns: 1fr; }
+    .contact .grid { grid-template-columns: 1fr; gap: 28px; }
+    footer { flex-direction: column; gap: 12px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="reveal">
+  <div class="logo">
+    <div><strong>Cygni Securitas</strong></div>
+    <div class="sub">d.o.o. — Split, HR</div>
+  </div>
+  <div class="status">
+    <span class="dot"></span><span>Operating</span>
+  </div>
+</header>
+
+<section class="hero reveal">
+  <h1>
+    Security and AI engineering
+    <span class="muted">for European operations.</span>
+  </h1>
+  <div class="meta">Established 2024 — Split, Croatia</div>
+</section>
+
+<section class="caps reveal">
+  <div class="label">01 — Capabilities</div>
+  <ul>
+    <li>
+      <span class="num">01</span>
+      <div>
+        <span class="name">Information Security</span>
+        <span class="sub">ISO 27001 · TISAX · NIS2 · GDPR</span>
+      </div>
+    </li>
+    <li>
+      <span class="num">02</span>
+      <div>
+        <span class="name">AI Engineering</span>
+        <span class="sub">Agentic systems · LLM integration</span>
+      </div>
+    </li>
+    <li>
+      <span class="num">03</span>
+      <div>
+        <span class="name">Cloud Infrastructure</span>
+        <span class="sub">Architecture · Migration · Operations</span>
+      </div>
+    </li>
+    <li>
+      <span class="num">04</span>
+      <div>
+        <span class="name">IT Consulting</span>
+        <span class="sub">Strategy, architecture, execution</span>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="contact reveal">
+  <div class="label">02 — Contact</div>
+  <dl class="grid">
+    <div>
+      <dt>Office</dt>
+      <dd>Virtual</dd>
+    </div>
+    <div>
+      <dt>Direct</dt>
+      <dd><a href="mailto:contact@cygnisec.com">contact@cygnisec.com</a></dd>
+    </div>
+    <div>
+      <dt>Inquiries</dt>
+      <dd>By appointment.</dd>
+    </div>
+  </dl>
+</section>
+
+<footer class="reveal">
+  <div>© 2026 Cygni Securitas d.o.o.</div>
+  <div class="reg">
+    <span>OIB 28982168947</span>
+    <span>Registered in Split, HR</span>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
